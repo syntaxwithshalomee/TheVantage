@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Vantage — Zimbabwe's premier upcoming mall development portfolio. Discover 10 world-class retail destinations planned across Zimbabwe's major cities.">
+  <title>The Vantage | Zimbabwe's Future Mall Developments</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23c9a84c'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-size='18' font-weight='900' fill='%230d1117'>V</text></svg>">
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div class="loading-overlay" id="loading-overlay">
+  <div class="loader-logo">THE VANTAGE</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+  <div class="loader-text">Loading Zimbabwe's Future</div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <a href="#home" class="nav-brand">
+    <div class="nav-logo">TV</div>
+    <div>
+      <div class="nav-name"><span>The</span> Vantage</div>
+      <div class="nav-tagline">Zimbabwe Development</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#home" class="active">Home</a>
+    <a href="#malls">All Malls</a>
+    <a href="#map">Map</a>
+    <a href="#phases">Timeline</a>
+    <a href="#contact" class="nav-cta btn">Invest</a>
+  </div>
+  <div class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="home" class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">Zimbabwe's Next Chapter in Retail</div>
+      <h1 class="hero-title">
+        Redefining <span class="gold">Retail</span><br>
+        Across <span class="outline">Zimbabwe</span>
+      </h1>
+      <p class="hero-sub">
+        The Vantage is an ambitious portfolio of 10 world-class mall developments
+        planned across Zimbabwe's major cities — from Harare to Victoria Falls —
+        bringing premier retail, entertainment, and community spaces to every province.
+      </p>
+      <div class="hero-actions">
+        <a href="#malls" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Explore All Malls
+        </a>
+        <a href="#map" class="btn btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          View Map
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-number">10</div>
+          <div class="stat-label">Mall Developments</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">$169M</div>
+          <div class="stat-label">Total Investment</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">1,725+</div>
+          <div class="stat-label">Retail Stores</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">85,000</div>
+          <div class="stat-label">Jobs Created</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-map-container">
+        <div class="hero-map-bg" id="hero-map-bg"></div>
+        <div class="hero-pill">
+          <div class="pill-dot"></div>
+          <span class="pill-text">10 Sites Across Zimbabwe</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS BAR ===== -->
+<div class="stats-section" id="stats-section">
+  <div class="stats-inner">
+    <div class="stats-grid">
+      <div class="big-stat">
+        <div class="big-stat-num" id="stat-malls">10</div>
+        <div class="big-stat-label">Mall Sites</div>
+      </div>
+      <div class="big-stat">
+        <div class="big-stat-num" id="stat-investment">$169M</div>
+        <div class="big-stat-label">Total Investment</div>
+      </div>
+      <div class="big-stat">
+        <div class="big-stat-num" id="stat-stores">1,725</div>
+        <div class="big-stat-label">Retail Stores</div>
+      </div>
+      <div class="big-stat">
+        <div class="big-stat-num" id="stat-jobs">85,000</div>
+        <div class="big-stat-label">Jobs Created</div>
+      </div>
+      <div class="big-stat">
+        <div class="big-stat-num" id="stat-provinces">8</div>
+        <div class="big-stat-label">Provinces Covered</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MALLS ZONE (white background) ===== -->
+<div class="malls-zone">
+
+<!-- ===== MALLS SECTION ===== -->
+<section id="malls" style="padding-bottom:20px">
+  <div style="max-width:1300px;margin:0 auto">
+    <div class="section-label">The Portfolio</div>
+    <h2 class="section-title">All 10 Vantage Developments</h2>
+    <p class="section-sub">Every major city in Zimbabwe will have its own flagship Vantage mall, tailored to the region's culture, economy, and community needs.</p>
+  </div>
+</section>
+
+<!-- Filter Bar -->
+<div class="filter-section">
+  <div class="filter-bar" style="max-width:1300px;margin:0 auto">
+    <span class="filter-label">Filter:</span>
+    <button class="filter-btn active" data-filter="all">All (10)</button>
+    <button class="filter-btn" data-filter="planned">
+      <span style="color:#60a5fa">●</span> Planned
+    </button>
+    <button class="filter-btn" data-filter="feasibility">
+      <span style="color:#fbbf24">●</span> Feasibility Study
+    </button>
+    <button class="filter-btn" data-filter="concept">
+      <span style="color:#c084fc">●</span> Concept Design
+    </button>
+    <div class="search-box">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="search-input" placeholder="Search city, province…" autocomplete="off">
+    </div>
+  </div>
+</div>
+
+<!-- Mall Grid -->
+<div style="padding:0 5% 80px;max-width:1300px;margin:0 auto">
+  <div class="mall-grid" id="mall-grid"></div>
+  <div class="no-results" id="no-results">
+    <div class="no-results-icon">🏗️</div>
+    <h3>No developments found</h3>
+    <p>Try adjusting your filter or search term.</p>
+  </div>
+</div>
+
+</div><!-- end .malls-zone -->
+
+<!-- ===== MAP SECTION ===== -->
+<section id="map" class="map-section">
+  <div class="map-section-inner">
+    <div class="map-header fade-in">
+      <div class="section-label">Coverage</div>
+      <h2 class="section-title">Nationwide Footprint</h2>
+      <p class="section-sub">The Vantage network spans 8 provinces, ensuring world-class retail is accessible to Zimbabweans wherever they live.</p>
+    </div>
+
+    <div class="map-container fade-in">
+      <div class="map-svg-container">
+        <svg class="zim-map" viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bgGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#21262d"/>
+              <stop offset="100%" stop-color="#161b22"/>
+            </radialGradient>
+          </defs>
+          <rect width="900" height="560" fill="url(#bgGrad)"/>
+
+          <!-- Zimbabwe outline (approximate) -->
+          <path d="M 180 100 L 340 70 L 500 80 L 680 110 L 780 180 L 800 280 L 760 380 L 680 450 L 580 500 L 460 510 L 340 490 L 220 440 L 150 360 L 130 260 L 160 170 Z"
+            fill="#1c2128" stroke="#c9a84c" stroke-width="2" stroke-opacity="0.4"/>
+
+          <!-- Province dividers (simplified) -->
+          <line x1="460" y1="70" x2="460" y2="510" stroke="#30363d" stroke-width="1" stroke-dasharray="6,4" opacity="0.5"/>
+          <line x1="150" y1="290" x2="800" y2="290" stroke="#30363d" stroke-width="1" stroke-dasharray="6,4" opacity="0.5"/>
+
+          <!-- Province Labels -->
+          <text x="300" y="175" font-size="11" fill="#484f58" font-weight="600" text-anchor="middle" letter-spacing="1">MASHONALAND WEST</text>
+          <text x="620" y="175" font-size="11" fill="#484f58" font-weight="600" text-anchor="middle" letter-spacing="1">MASHONALAND EAST</text>
+          <text x="300" y="400" font-size="11" fill="#484f58" font-weight="600" text-anchor="middle" letter-spacing="1">MATABELELAND</text>
+          <text x="620" y="400" font-size="11" fill="#484f58" font-weight="600" text-anchor="middle" letter-spacing="1">MASVINGO</text>
+          <text x="460" y="290" font-size="11" fill="#484f58" font-weight="600" text-anchor="middle" letter-spacing="1">MIDLANDS</text>
+
+          <!-- Mall location markers with labels -->
+          <!-- Harare -->
+          <g id="map-harare" class="city-dot" data-id="1" style="cursor:pointer">
+            <circle cx="560" cy="185" r="20" fill="#1a3c5e" fill-opacity="0.2"/>
+            <circle cx="560" cy="185" r="10" fill="#1a3c5e" fill-opacity="0.5"/>
+            <circle cx="560" cy="185" r="6" fill="#c9a84c"/>
+            <circle cx="560" cy="185" r="6" fill="#c9a84c" opacity="0.4">
+              <animate attributeName="r" values="6;18;6" dur="3s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.5;0;0.5" dur="3s" repeatCount="indefinite"/>
+            </circle>
+            <text x="576" y="181" font-size="11" fill="#e6edf3" font-weight="700">Harare</text>
+            <text x="576" y="193" font-size="9" fill="#8b949e">Flagship</text>
+          </g>
+
+          <!-- Bulawayo -->
+          <g class="city-dot" data-id="2" style="cursor:pointer">
+            <circle cx="290" cy="380" r="18" fill="#1a3c5e" fill-opacity="0.2"/>
+            <circle cx="290" cy="380" r="9" fill="#1a3c5e" fill-opacity="0.5"/>
+            <circle cx="290" cy="380" r="5" fill="#60a5fa"/>
+            <circle cx="290" cy="380" r="5" fill="#60a5fa" opacity="0.4">
+              <animate attributeName="r" values="5;15;5" dur="3.2s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.4;0;0.4" dur="3.2s" repeatCount="indefinite"/>
+            </circle>
+            <text x="306" y="376" font-size="11" fill="#e6edf3" font-weight="700">Bulawayo</text>
+            <text x="306" y="388" font-size="9" fill="#8b949e">Phase 1</text>
+          </g>
+
+          <!-- Mutare -->
+          <g class="city-dot" data-id="3" style="cursor:pointer">
+            <circle cx="740" cy="260" r="16" fill="#484f58" fill-opacity="0.2"/>
+            <circle cx="740" cy="260" r="8" fill="#484f58" fill-opacity="0.5"/>
+            <circle cx="740" cy="260" r="5" fill="#60a5fa"/>
+            <circle cx="740" cy="260" r="5" fill="#60a5fa" opacity="0.4">
+              <animate attributeName="r" values="5;15;5" dur="2.8s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.4;0;0.4" dur="2.8s" repeatCount="indefinite"/>
+            </circle>
+            <text x="752" y="256" font-size="11" fill="#e6edf3" font-weight="700">Mutare</text>
+            <text x="752" y="268" font-size="9" fill="#8b949e">East</text>
+          </g>
+
+          <!-- Gweru -->
+          <g class="city-dot" data-id="4" style="cursor:pointer">
+            <circle cx="430" cy="310" r="16" fill="#1a3c5e" fill-opacity="0.2"/>
+            <circle cx="430" cy="310" r="8" fill="#1a3c5e" fill-opacity="0.5"/>
+            <circle cx="430" cy="310" r="5" fill="#60a5fa"/>
+            <circle cx="430" cy="310" r="5" fill="#60a5fa" opacity="0.4">
+              <animate attributeName="r" values="5;14;5" dur="2.5s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.4;0;0.4" dur="2.5s" repeatCount="indefinite"/>
+            </circle>
+            <text x="442" y="306" font-size="11" fill="#e6edf3" font-weight="700">Gweru</text>
+            <text x="442" y="318" font-size="9" fill="#8b949e">Midlands</text>
+          </g>
+
+          <!-- Masvingo -->
+          <g class="city-dot" data-id="5" style="cursor:pointer">
+            <circle cx="570" cy="410" r="16" fill="#1a3c5e" fill-opacity="0.2"/>
+            <circle cx="570" cy="410" r="8" fill="#1a3c5e" fill-opacity="0.5"/>
+            <circle cx="570" cy="410" r="5" fill="#60a5fa"/>
+            <circle cx="570" cy="410" r="5" fill="#60a5fa" opacity="0.4">
+              <animate attributeName="r" values="5;14;5" dur="3.5s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.4;0;0.4" dur="3.5s" repeatCount="indefinite"/>
+            </circle>
+            <text x="582" y="406" font-size="11" fill="#e6edf3" font-weight="700">Masvingo</text>
+            <text x="582" y="418" font-size="9" fill="#8b949e">Heritage</text>
+          </g>
+
+          <!-- Victoria Falls -->
+          <g class="city-dot" data-id="6" style="cursor:pointer">
+            <circle cx="170" cy="200" r="16" fill="#1a3c5e" fill-opacity="0.2"/>
+            <circle cx="170" cy="200" r="8" fill="#1a3c5e" fill-opacity="0.5"/>
+            <circle cx="170" cy="200" r="5" fill="#c9a84c"/>
+            <circle cx="170" cy="200" r="5" fill="#c9a84c" opacity="0.4">
+              <animate attributeName="r" values="5;15;5" dur="4s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.4;0;0.4" dur="4s" repeatCount="indefinite"/>
+            </circle>
+            <text x="184" y="196" font-size="10" fill="#e6edf3" font-weight="700">Victoria Falls</text>
+            <text x="184" y="208" font-size="9" fill="#8b949e">Tourism</text>
+          </g>
+
+          <!-- Kwekwe -->
+          <g class="city-dot" data-id="7" style="cursor:pointer">
+            <circle cx="460" cy="265" r="14" fill="#1a3c5e" fill-opacity="0.2"/>
+            <circle cx="460" cy="265" r="7" fill="#1a3c5e" fill-opacity="0.5"/>
+            <circle cx="460" cy="265" r="4" fill="#60a5fa"/>
+            <circle cx="460" cy="265" r="4" fill="#60a5fa" opacity="0.4">
+              <animate attributeName="r" values="4;13;4" dur="3.1s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.4;0;0.4" dur="3.1s" repeatCount="indefinite"/>
+            </circle>
+            <text x="472" y="261" font-size="10" fill="#e6edf3" font-weight="700">Kwekwe</text>
+            <text x="472" y="273" font-size="9" fill="#8b949e">Midlands</text>
+          </g>
+
+          <!-- Chinhoyi -->
+          <g class="city-dot" data-id="8" style="cursor:pointer">
+            <circle cx="380" cy="185" r="14" fill="#1a3c5e" fill-opacity="0.2"/>
+            <circle cx="380" cy="185" r="7" fill="#1a3c5e" fill-opacity="0.5"/>
+            <circle cx="380" cy="185" r="4" fill="#c9a84c"/>
+            <circle cx="380" cy="185" r="4" fill="#c9a84c" opacity="0.4">
+              <animate attributeName="r" values="4;12;4" dur="2.7s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.4;0;0.4" dur="2.7s" repeatCount="indefinite"/>
+            </circle>
+            <text x="392" y="181" font-size="10" fill="#e6edf3" font-weight="700">Chinhoyi</text>
+            <text x="392" y="193" font-size="9" fill="#8b949e">MSH West</text>
+          </g>
+
+          <!-- Marondera -->
+          <g class="city-dot" data-id="9" style="cursor:pointer">
+            <circle cx="620" cy="218" r="14" fill="#1a3c5e" fill-opacity="0.2"/>
+            <circle cx="620" cy="218" r="7" fill="#1a3c5e" fill-opacity="0.5"/>
+            <circle cx="620" cy="218" r="4" fill="#60a5fa"/>
+            <circle cx="620" cy="218" r="4" fill="#60a5fa" opacity="0.4">
+              <animate attributeName="r" values="4;12;4" dur="3.3s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.4;0;0.4" dur="3.3s" repeatCount="indefinite"/>
+            </circle>
+            <text x="632" y="214" font-size="10" fill="#e6edf3" font-weight="700">Marondera</text>
+            <text x="632" y="226" font-size="9" fill="#8b949e">MSH East</text>
+          </g>
+
+          <!-- Bindura -->
+          <g class="city-dot" data-id="10" style="cursor:pointer">
+            <circle cx="560" cy="140" r="14" fill="#1a3c5e" fill-opacity="0.2"/>
+            <circle cx="560" cy="140" r="7" fill="#1a3c5e" fill-opacity="0.5"/>
+            <circle cx="560" cy="140" r="4" fill="#94a3b8"/>
+            <circle cx="560" cy="140" r="4" fill="#94a3b8" opacity="0.4">
+              <animate attributeName="r" values="4;12;4" dur="2.9s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.4;0;0.4" dur="2.9s" repeatCount="indefinite"/>
+            </circle>
+            <text x="572" y="136" font-size="10" fill="#e6edf3" font-weight="700">Bindura</text>
+            <text x="572" y="148" font-size="9" fill="#8b949e">MSH Central</text>
+          </g>
+
+          <!-- Map title -->
+          <text x="50" y="530" font-size="12" fill="#484f58" font-weight="600" letter-spacing="3">REPUBLIC OF ZIMBABWE — THE VANTAGE NETWORK</text>
+          <text x="50" y="548" font-size="9" fill="#30363d" letter-spacing="1">Click any marker to view mall details</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PHASES SECTION ===== -->
+<section id="phases" class="phases-section">
+  <div class="phases-inner">
+    <div class="phases-header fade-in">
+      <div class="section-label">Development Roadmap</div>
+      <h2 class="section-title">Construction Timeline</h2>
+      <p class="section-sub">The Vantage network will be built across three strategic phases, prioritising major urban centres before expanding to emerging cities.</p>
+    </div>
+
+    <div class="phases-timeline">
+      <div class="phase-item fade-in">
+        <div class="phase-dot"></div>
+        <div class="phase-year">2025 — 2027 · Phase 1</div>
+        <div class="phase-title">Foundation Cities</div>
+        <p class="phase-desc">The first phase targets Zimbabwe's two largest metropolitan centres and the tourism capital, establishing The Vantage brand in the highest-traffic markets. These flagship developments will set the design standard and brand identity for the entire portfolio.</p>
+        <div class="phase-malls">
+          <span class="phase-mall-tag">The Vantage Harare</span>
+          <span class="phase-mall-tag">The Vantage Bulawayo</span>
+          <span class="phase-mall-tag">The Vantage Victoria Falls</span>
+        </div>
+      </div>
+
+      <div class="phase-item fade-in stagger-1">
+        <div class="phase-dot"></div>
+        <div class="phase-year">2027 — 2029 · Phase 2</div>
+        <div class="phase-title">Regional Expansion</div>
+        <p class="phase-desc">Phase 2 expands The Vantage network into the Eastern Highlands, Midlands, and Southern regions, bringing premium retail to populations that have historically been underserved by modern commercial infrastructure.</p>
+        <div class="phase-malls">
+          <span class="phase-mall-tag">The Vantage Mutare</span>
+          <span class="phase-mall-tag">The Vantage Gweru</span>
+          <span class="phase-mall-tag">The Vantage Masvingo</span>
+          <span class="phase-mall-tag">The Vantage Kwekwe</span>
+        </div>
+      </div>
+
+      <div class="phase-item fade-in stagger-2">
+        <div class="phase-dot"></div>
+        <div class="phase-year">2028 — 2030 · Phase 3</div>
+        <div class="phase-title">Complete Coverage</div>
+        <p class="phase-desc">The final phase completes the national network, ensuring every province has a Vantage development. These malls focus on community integration, agricultural commerce, and serving as economic anchors for their respective regions.</p>
+        <div class="phase-malls">
+          <span class="phase-mall-tag">The Vantage Chinhoyi</span>
+          <span class="phase-mall-tag">The Vantage Marondera</span>
+          <span class="phase-mall-tag">The Vantage Bindura</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT / CTA ===== -->
+<section id="contact" style="padding:80px 5%;background:var(--dark);">
+  <div style="max-width:740px;margin:0 auto;text-align:center;" class="fade-in">
+    <div class="section-label" style="justify-content:center;">Get Involved</div>
+    <h2 class="section-title" style="margin-bottom:16px">Be Part of Zimbabwe's<br>Retail Revolution</h2>
+    <p style="color:var(--text-muted);font-size:1rem;line-height:1.75;margin-bottom:40px;">
+      Whether you're an investor, anchor tenant, or government partner,
+      The Vantage portfolio offers exceptional opportunities to participate in the
+      transformation of Zimbabwe's commercial landscape.
+    </p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="mailto:invest@thevantage.co.zw" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Investor Enquiries
+      </a>
+      <a href="mailto:leasing@thevantage.co.zw" class="btn btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Leasing Opportunities
+      </a>
+    </div>
+    <p style="color:var(--text-muted);font-size:.8rem;margin-top:32px;">
+      Harare, Zimbabwe · invest@thevantage.co.zw · +263 242 000 000
+    </p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand-col">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">TV</div>
+          <div>
+            <div class="footer-brand-name"><span>The</span> Vantage</div>
+          </div>
+        </div>
+        <p class="footer-desc">Zimbabwe's most ambitious retail development portfolio — 10 world-class malls bringing economic growth and modern retail to every corner of the nation.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Developments</h4>
+        <ul>
+          <li><a href="#malls" onclick="event.preventDefault();document.querySelector('[data-id=\'1\']')?.click()">The Vantage Harare</a></li>
+          <li><a href="#malls" onclick="event.preventDefault();document.querySelector('[data-id=\'2\']')?.click()">The Vantage Bulawayo</a></li>
+          <li><a href="#malls" onclick="event.preventDefault();document.querySelector('[data-id=\'3\']')?.click()">The Vantage Mutare</a></li>
+          <li><a href="#malls" onclick="event.preventDefault();document.querySelector('[data-id=\'6\']')?.click()">The Vantage Victoria Falls</a></li>
+          <li><a href="#malls">View All 10 →</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#home">About The Vantage</a></li>
+          <li><a href="#phases">Development Timeline</a></li>
+          <li><a href="#map">Site Locations</a></li>
+          <li><a href="#contact">Investor Relations</a></li>
+          <li><a href="#contact">Leasing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:invest@thevantage.co.zw">Invest with Us</a></li>
+          <li><a href="mailto:leasing@thevantage.co.zw">Tenant Enquiries</a></li>
+          <li><a href="mailto:media@thevantage.co.zw">Media & Press</a></li>
+          <li><a href="#">Harare HQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 <span>The Vantage</span> Zimbabwe. Conceptual Development Portfolio.</div>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Disclaimer</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== MODAL ===== -->
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast">
+  <span class="toast-icon">🏗️</span>
+  <span class="toast-msg"></span>
+  <button class="toast-close" onclick="this.parentElement.classList.remove('show')">✕</button>
+</div>
+
+<!-- Map city dot click → open modal -->
+<script>
+  document.addEventListener('click', function(e) {
+    const dot = e.target.closest('.city-dot[data-id]');
+    if (dot && dot.closest('#map')) {
+      const id = Number(dot.dataset.id);
+      if (window.allMalls) {
+        const modal = document.getElementById('modal-overlay');
+        if (modal) {
+          // trigger via the global function once script loads
+          window.__pendingModal = id;
+        }
+      }
+    }
+  });
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
