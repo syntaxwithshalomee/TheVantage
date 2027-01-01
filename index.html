@@ -4,7 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="The Vantage — Zimbabwe's premier upcoming mall development portfolio. Discover 10 world-class retail destinations planned across Zimbabwe's major cities.">
+  <meta name="theme-color" content="#0b0f16">
+  <meta property="og:title" content="The Vantage | Zimbabwe's Future Mall Developments">
+  <meta property="og:description" content="A portfolio of 10 world-class mall developments planned across Zimbabwe's major cities — from Harare to Victoria Falls.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://syntaxwithshalomee.github.io/TheVantage/">
+  <meta name="author" content="Shalome Zivanai">
   <title>The Vantage | Zimbabwe's Future Mall Developments</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23c9a84c'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-size='18' font-weight='900' fill='%230d1117'>V</text></svg>">
 </head>
@@ -26,16 +35,16 @@
       <div class="nav-tagline">Zimbabwe Development</div>
     </div>
   </a>
-  <div class="nav-links">
+  <div class="nav-links" id="nav-links">
     <a href="#home" class="active">Home</a>
     <a href="#malls">All Malls</a>
     <a href="#map">Map</a>
     <a href="#phases">Timeline</a>
-    <a href="#contact" class="nav-cta btn">Invest</a>
+    <a href="#contact" class="nav-cta btn">About</a>
   </div>
-  <div class="hamburger" id="hamburger" aria-label="Menu">
+  <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
     <span></span><span></span><span></span>
-  </div>
+  </button>
 </nav>
 
 <!-- ===== HERO ===== -->
@@ -64,6 +73,7 @@
           View Map
         </a>
       </div>
+      <p class="concept-note">Concept project · designed &amp; built by <a href="https://syntaxwithshalomee.github.io/shalome.de-freelance/" target="_blank" rel="noopener">Shalome Zivanai</a></p>
 
       <div class="hero-stats">
         <div class="stat-card">
@@ -264,8 +274,8 @@
             <circle cx="570" cy="410" r="8" fill="#1a3c5e" fill-opacity="0.5"/>
             <circle cx="570" cy="410" r="5" fill="#60a5fa"/>
             <circle cx="570" cy="410" r="5" fill="#60a5fa" opacity="0.4">
-              <animate attributeName="r" values="5;14;5" dur="3.5s" repeatCount="indefinite"/>
-              <animate attributeName="opacity" values="0.4;0;0.4" dur="3.5s" repeatCount="indefinite"/>
+              <animate attributeName="r" values="5;14;5" dur="2.5s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.4;0;0.4" dur="2.5s" repeatCount="indefinite"/>
             </circle>
             <text x="582" y="406" font-size="11" fill="#e6edf3" font-weight="700">Masvingo</text>
             <text x="582" y="418" font-size="9" fill="#8b949e">Heritage</text>
@@ -398,25 +408,26 @@
 <!-- ===== CONTACT / CTA ===== -->
 <section id="contact" style="padding:80px 5%;background:var(--dark);">
   <div style="max-width:740px;margin:0 auto;text-align:center;" class="fade-in">
-    <div class="section-label" style="justify-content:center;">Get Involved</div>
-    <h2 class="section-title" style="margin-bottom:16px">Be Part of Zimbabwe's<br>Retail Revolution</h2>
+    <div class="section-label" style="justify-content:center;">About this project</div>
+    <h2 class="section-title" style="margin-bottom:16px">A Vision for Zimbabwe's<br>Retail Future</h2>
     <p style="color:var(--text-muted);font-size:1rem;line-height:1.75;margin-bottom:40px;">
-      Whether you're an investor, anchor tenant, or government partner,
-      The Vantage portfolio offers exceptional opportunities to participate in the
-      transformation of Zimbabwe's commercial landscape.
+      The Vantage is a concept development portal I designed and built to show how a
+      national property portfolio could be presented online: searchable listings, an
+      interactive map, a phased roadmap and detailed project pages. Want something like this
+      for your business?
     </p>
     <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
-      <a href="mailto:invest@thevantage.co.zw" class="btn btn-primary">
+      <a href="https://syntaxwithshalomee.github.io/shalome.de-freelance/#contact" class="btn btn-primary" target="_blank" rel="noopener">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        Investor Enquiries
+        Work with the designer
       </a>
-      <a href="mailto:leasing@thevantage.co.zw" class="btn btn-outline">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        Leasing Opportunities
+      <a href="https://github.com/syntaxwithshalomee/TheVantage" class="btn btn-outline" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        View the source code
       </a>
     </div>
     <p style="color:var(--text-muted);font-size:.8rem;margin-top:32px;">
-      Harare, Zimbabwe · invest@thevantage.co.zw · +263 242 000 000
+      Concept project. Mall names, figures, tenants and timelines are illustrative, not a real development or investment offer.
     </p>
   </div>
 </section>
@@ -437,72 +448,51 @@
       <div class="footer-col">
         <h4>Developments</h4>
         <ul>
-          <li><a href="#malls" onclick="event.preventDefault();document.querySelector('[data-id=\'1\']')?.click()">The Vantage Harare</a></li>
-          <li><a href="#malls" onclick="event.preventDefault();document.querySelector('[data-id=\'2\']')?.click()">The Vantage Bulawayo</a></li>
-          <li><a href="#malls" onclick="event.preventDefault();document.querySelector('[data-id=\'3\']')?.click()">The Vantage Mutare</a></li>
-          <li><a href="#malls" onclick="event.preventDefault();document.querySelector('[data-id=\'6\']')?.click()">The Vantage Victoria Falls</a></li>
+          <li><a href="#malls" data-open-mall="1">The Vantage Harare</a></li>
+          <li><a href="#malls" data-open-mall="2">The Vantage Bulawayo</a></li>
+          <li><a href="#malls" data-open-mall="3">The Vantage Mutare</a></li>
+          <li><a href="#malls" data-open-mall="6">The Vantage Victoria Falls</a></li>
           <li><a href="#malls">View All 10 →</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Company</h4>
+        <h4>Explore</h4>
         <ul>
-          <li><a href="#home">About The Vantage</a></li>
+          <li><a href="#home">Overview</a></li>
           <li><a href="#phases">Development Timeline</a></li>
           <li><a href="#map">Site Locations</a></li>
-          <li><a href="#contact">Investor Relations</a></li>
-          <li><a href="#contact">Leasing</a></li>
+          <li><a href="#contact">About this Project</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Contact</h4>
+        <h4>Designer</h4>
         <ul>
-          <li><a href="mailto:invest@thevantage.co.zw">Invest with Us</a></li>
-          <li><a href="mailto:leasing@thevantage.co.zw">Tenant Enquiries</a></li>
-          <li><a href="mailto:media@thevantage.co.zw">Media & Press</a></li>
-          <li><a href="#">Harare HQ</a></li>
+          <li><a href="https://syntaxwithshalomee.github.io/shalome.de-freelance/" target="_blank" rel="noopener">Shalome Zivanai · Portfolio</a></li>
+          <li><a href="https://github.com/syntaxwithshalomee/TheVantage" target="_blank" rel="noopener">Source on GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/shalome-zivanai-67a9b3279/" target="_blank" rel="noopener">LinkedIn</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <div class="footer-copy">© 2025 <span>The Vantage</span> Zimbabwe. Conceptual Development Portfolio.</div>
+      <div class="footer-copy">© <span id="footer-year">2027</span> <span>The Vantage</span> · Concept project by Shalome Zivanai</div>
       <div class="footer-legal">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms of Use</a>
-        <a href="#">Disclaimer</a>
+        <span>Illustrative content only. Not an investment offer.</span>
       </div>
     </div>
   </div>
 </footer>
 
 <!-- ===== MODAL ===== -->
-<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true">
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-label="Mall details">
   <div class="modal" id="modal-content"></div>
 </div>
 
 <!-- ===== TOAST ===== -->
-<div class="toast" id="toast">
+<div class="toast" id="toast" role="status" aria-live="polite">
   <span class="toast-icon">🏗️</span>
   <span class="toast-msg"></span>
-  <button class="toast-close" onclick="this.parentElement.classList.remove('show')">✕</button>
+  <button class="toast-close" type="button" aria-label="Dismiss">✕</button>
 </div>
-
-<!-- Map city dot click → open modal -->
-<script>
-  document.addEventListener('click', function(e) {
-    const dot = e.target.closest('.city-dot[data-id]');
-    if (dot && dot.closest('#map')) {
-      const id = Number(dot.dataset.id);
-      if (window.allMalls) {
-        const modal = document.getElementById('modal-overlay');
-        if (modal) {
-          // trigger via the global function once script loads
-          window.__pendingModal = id;
-        }
-      }
-    }
-  });
-</script>
 
 <script src="script.js"></script>
 </body>

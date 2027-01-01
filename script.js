@@ -16,15 +16,12 @@ function hideLoader() {
 }
 
 /* ── Fetch data ──────────────────────────────── */
+/* Relative path so it works on GitHub Pages project sites (/TheVantage/)
+   and with the optional server.py, which also serves data.json. */
 async function fetchData() {
-  try {
-    const res = await fetch('/api/data');
-    if (!res.ok) throw new Error('API error');
-    return await res.json();
-  } catch {
-    const res = await fetch('data.json');
-    return res.json();
-  }
+  const res = await fetch('data.json', { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`data.json returned ${res.status}`);
+  return res.json();
 }
 
 /* ── Status helpers ──────────────────────────── */
@@ -36,7 +33,8 @@ function statusClass(s) {
 function phasePercent(p) {
   if (p === 'Phase 1') return 75;
   if (p === 'Phase 2') return 55;
-  return 35;
+  if (p === 'Phase 3') return 35;
+  return 20;
 }
 
 /* ═══════════════════════════════════════════════
@@ -402,10 +400,10 @@ function getMallImage(mall) {
 function mallCardHTML(m) {
   const investment = `$${m.investmentUSD}`;
   return `
-  <article class="mall-card fade-in" data-id="${m.id}" data-status="${m.status}" data-city="${m.city.toLowerCase()}">
+  <article class="mall-card fade-in" data-id="${m.id}" data-status="${m.status}" data-city="${m.city.toLowerCase()}" tabindex="0" role="button" aria-label="View details for The Vantage ${m.city}">
     <div class="card-header">
-      <div class="card-visual">${getMallImage(m)}</div>
-      <div class="card-number">0${m.id}</div>
+      <div class="card-visual" aria-hidden="true">${getMallImage(m)}</div>
+      <div class="card-number">${String(m.id).padStart(2, '0')}</div>
       <span class="card-status ${statusClass(m.status)}">${m.status}</span>
     </div>
     <div class="card-body">
@@ -453,6 +451,9 @@ function renderGrid(malls) {
     observeFadeIns();
     $$('.mall-card').forEach(card => {
       card.addEventListener('click', () => openModal(Number(card.dataset.id)));
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(Number(card.dataset.id)); }
+      });
     });
   }
 }
@@ -532,14 +533,21 @@ function openModal(id) {
       </div>
     </div>`;
 
+  lastFocused = document.activeElement;
   overlay.classList.add('open');
   document.body.style.overflow = 'hidden';
-  $('#modal-close-btn').addEventListener('click', closeModal);
+  const closeBtn = $('#modal-close-btn');
+  closeBtn.addEventListener('click', closeModal);
+  closeBtn.focus({ preventScroll: true });
 }
 
+let lastFocused = null;
 function closeModal() {
-  $('#modal-overlay').classList.remove('open');
+  const overlay = $('#modal-overlay');
+  if (!overlay.classList.contains('open')) return;
+  overlay.classList.remove('open');
   document.body.style.overflow = '';
+  if (lastFocused && lastFocused.focus) lastFocused.focus({ preventScroll: true });
 }
 
 /* ── Hero Map SVG ────────────────────────────── */
@@ -621,8 +629,14 @@ function initNavbar() {
   });
   const ham = $('#hamburger');
   const navLinks = $('.nav-links');
-  ham?.addEventListener('click', () => navLinks.classList.toggle('open'));
-  document.addEventListener('click', e => { if (!nav.contains(e.target)) navLinks.classList.remove('open'); });
+  const setMenu = open => {
+    navLinks.classList.toggle('open', open);
+    ham?.setAttribute('aria-expanded', open ? 'true' : 'false');
+    ham?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  ham?.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) setMenu(false); });
+  navLinks.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
 }
 
 /* ── Toast ───────────────────────────────────── */
@@ -637,7 +651,7 @@ function showToast(icon, msg) {
 
 /* ── Smooth scroll ───────────────────────────── */
 function initSmoothScroll() {
-  $$('a[href^="#"]').forEach(a => {
+  $$('a[href^="#"]:not([data-open-mall])').forEach(a => {
     a.addEventListener('click', e => {
       const target = $(a.getAttribute('href'));
       if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); $('.nav-links')?.classList.remove('open'); }
@@ -692,20 +706,47 @@ function initStatsCounters(stats) {
   if (statsEl) obs.observe(statsEl);
 }
 
+/* ── Footer year ─────────────────────────────── */
+function initFooterYear() {
+  const el = $('#footer-year');
+  if (el) el.textContent = new Date().getFullYear();
+  $('.toast-close')?.addEventListener('click', e => e.currentTarget.parentElement.classList.remove('show'));
+}
+
 /* ── Main ────────────────────────────────────── */
 async function init() {
-  const data = await fetchData();
+  initNavbar();
+  initSmoothScroll();
+  initKeyboard();
+  initFooterYear();
+
+  let data;
+  try {
+    data = await fetchData();
+  } catch (err) {
+    console.error('Failed to load Vantage data:', err);
+    hideLoader();
+    const grid = $('#mall-grid');
+    if (grid) {
+      grid.innerHTML = `<div class="load-error">
+        <div class="no-results-icon">⚠️</div>
+        <h3>Couldn't load development data</h3>
+        <p>Please check your connection and try again.</p>
+        <button class="btn btn-outline" id="retry-load">Retry</button>
+      </div>`;
+      $('#retry-load')?.addEventListener('click', () => location.reload());
+    }
+    return;
+  }
+
   allMalls = data.malls;
   window.allMalls = allMalls;
 
   renderGrid(allMalls);
   buildHeroMap(allMalls);
   initStatsCounters(data.stats);
-  initNavbar();
-  initSmoothScroll();
   initPhaseTags();
   initMapDots();
-  initKeyboard();
   observeFadeIns();
   hideLoader();
 
@@ -719,6 +760,10 @@ async function init() {
   });
 
   $('#search-input')?.addEventListener('input', applyFilters);
+  $$('[data-open-mall]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    openModal(Number(a.dataset.openMall));
+  }));
   $('#modal-overlay')?.addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
 
   setTimeout(() => showToast('🏗️', `${data.malls.length} Vantage developments loaded`), 1800);
